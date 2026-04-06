@@ -1,0 +1,20 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo Installing dependencies
+      - dotnet restore
+  build:
+    commands:
+      - echo Building project
+      - dotnet build --configuration Release
+  post_build:
+    commands:
+      - echo Publishing app
+      - dotnet publish -c Release -o out
+
+artifacts:
+  files:
+    - '**/*'
+  base-directory: out
